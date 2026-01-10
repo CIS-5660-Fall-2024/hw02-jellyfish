@@ -1,24 +1,17 @@
 # Procedural Jellyfish
 
+
 ## Project Overview
-In this homework, you'll create a procedural jellyfish using Houdini. This will give you a chance to dig into procedural modeling, as well as some simulation. Here is a breakdown of the different jellyfish parts you'll be putting together:
+This project documents the creation of a fully procedural jellyfish in Houdini, combining node-based modeling, simulation, and rendering workflows.
 
+### Result
+[![Jellyfish video](./output.gif)](https://youtu.be/pwx2x5fgGWI)
+### Features
+- Jellyfish modeling
+- Animation
+- Lighting
+- Rendering
 <img height="500" alt="Jellyfish Parts" src="/assets/JellyfishParts.png">
-
----
-
-Here are some SideFX docs that you might find helpful:
-
-[Geometry Nodes Documentation](https://www.sidefx.com/docs/houdini/nodes/sop/index.html)
-
-[VEX Documentation](https://www.sidefx.com/docs/houdini/vex/functions/index.html)
-
-## Bell and Arms
-Follow along to the videos to create the bell and arms of the jellyfish. Although I provide the values I used to create my jellyfish, you're heavily encouraged to play around and customize the setup to your liking! 
-
-[Jellyfish Bell Setup Video](https://www.youtube.com/watch?v=J3X8BB0yNRE)
-
-[Jellyfish Arms Setup Video](https://www.youtube.com/watch?v=A_oNXqx8XH4)
 
 ## Veins
 In order to create the veins for the jellyfish, you'll make use of the "Find Shortest Path" node. The Dungeon Corridor example in the Houdini Playground is a helpful reference for using this node. Here is some rough guidance for how to approach making the veins:
@@ -44,15 +37,13 @@ Lastly, stick the veins to the bell's animation using the "Point Deform" node th
 <img width="300" alt="VeinsGif" src="/assets/VeinsGif.gif">
 
 ## Organs
-Next, create organs for your jellyfish. You can approach this any way you'd like! The final result should look something like this:
+The internal organs of the jellyfish were modeled procedurally with full creative freedom. Various geometry nodes and noise-based deformations were used to construct organic shapes, ensuring they integrated visually with the bell’s translucent structure.
 
 <img width="300" alt="Organs" src="/assets/Organs.png">
 
 
 ## Tentacles
-When you're working on Houdini projects in the future, you usually won't be able to find tutorials for exactly what you're trying to do. Instead, you'll need to be able to take semi-related tutorials and apply the relevant techniques to your projects. This exercise is designed to give you some experience with that.
-
-Your goal is to create tentacles that look like this for your jellyfish:
+Creating the tentacles required abstracting generalizable techniques from a hair-simulation tutorial. Rather than replicating the workflow directly, the project focused on extracting relevant simulation principles and adapting them to Houdini.
 
 <img width="300" alt="TentaclesGif" src="/assets/TentaclesGif.gif">
 
@@ -62,24 +53,19 @@ Your goal is to create tentacles that look like this for your jellyfish:
 <img width="300" alt="HairRender2" src="/assets/HairRender2.png">
 <img width="300" alt="HairRender1" src="/assets/HairRender3.png">
 
-Your task is to watch the video and extract the applicable information to make the tentacles! (also, just a heads up, the second half of the tutorial is all irrelevant rendering stuff in C4D, so you only need to watch the first 12 minutes or so).
+
+---
+
+## Reference
+
+[Geometry Nodes Documentation](https://www.sidefx.com/docs/houdini/nodes/sop/index.html)
+[VEX Documentation](https://www.sidefx.com/docs/houdini/vex/functions/index.html)
+
 
 ## Houdini FAQ
 [File Cache Node](https://www.youtube.com/watch?v=00s9YWDWFs0) - How do I use the File Cache node? Where does it save and how do versions work?
+- Drop down the file cache node and the data will be save in disk. It saves time by caching the simulation data, so we don't need to recalculate everu time which saves time for rendering and playback.
 
 [Simulation Caching](https://www.youtube.com/watch?v=jwIuzB9FkX0) - Why is my timeline turning blue/orange? Why isn't my simulation updating even though I made changes?
+- Blue means houdini has all the geometry information cached in memory. Orange means the cache is out of the date. Houdini saves old information until users explicity tell it to update the information, cause sometimes we dont want to resimulate right after and freeze everything.
 
-## (Optional) Extra Credit
-- Add another part to your jellyfish. This can be something real (ex: crown jellyfish and lions mane jellyfish have some pretty crazy features that might be fun to recreate) or whatever zany alien jellyfish addition you can imagine!
-- Refine one of the existing parts (ex: adding scalloped edges and dents/puckering to the bell of the jellyfish)
-- Render your jellyfish (a good place to start is watching [part 4](https://www.youtube.com/watch?v=1Ph-7ZpN5oY) and [part 5](https://www.youtube.com/watch?v=mCQPDf-bupY) of Entagma's Houdini in 5 Minutes series where they briefly cover rendering basics
-- Add some flair to your scene by adding a background (ex: coral or rock formations)
-## Submission
-- Fork this repository
-- Update your README
-    - Please delete the assignment README text
-    - A description of your project
-    - A video of your animated jellyfish ([video](https://www.youtube.com/watch?v=gXtDd1lPDmc) of how to save a video of your viewport out of Houdini)
-- Create a pull request to this repository
-- Submit your Houdini file to Canvas along with a link to your pull request
-(Don't upload your houdini files to github -- it's a pain to upload big/binary files. Just canvas is fine!)
